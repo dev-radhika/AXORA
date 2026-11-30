@@ -1,0 +1,166 @@
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-page: #F9F9F9;
+  --color-surface: #FFFFFF;
+  --color-sidebar: #EDEDED;
+  --color-selected: #DCDCDC;
+  --color-subtle: #E8E8E8;
+  --color-line: #D9D9D9;
+  --color-control: #767676;
+  --color-ink: #1F1F1F;
+  --color-muted: #575757;
+  --color-action: #434343;
+  --color-action-hover: #333333;
+  --color-action-active: #262626;
+  --color-on-action: #FFFFFF;
+  --color-danger: #9F2F28;
+  --color-danger-hover: #84251F;
+  --color-danger-bg: #F5E4E1;
+  --color-overlay: rgb(0 0 0 / 0.45);
+
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --shadow-overlay: 0 4px 16px rgb(0 0 0 / 0.12);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    accent-color: #434343;
+  }
+
+  html {
+    font-size: 16px;
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.4375rem;
+  }
+
+  a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: #D0D0D0;
+    color: #1F1F1F;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: #1F1F1F;
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  * {
+    -webkit-tap-highlight-color: rgb(0 0 0 / 0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.axora-wordmark {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+}
+
+.axora-display {
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .axora-display {
+    font-size: 2.25rem;
+    line-height: 2.75rem;
+  }
+}
+
+.axora-h1 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+}
+
+.axora-h2 {
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+  font-weight: 600;
+}
+
+.axora-h3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+.axora-body {
+  font-size: 0.9375rem;
+  line-height: 1.4375rem;
+  font-weight: 400;
+}
+
+.axora-small {
+  font-size: 0.8125rem;
+  line-height: 1.1875rem;
+  font-weight: 400;
+}
+
+.axora-label {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.axora-score {
+  font-size: 1.5rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

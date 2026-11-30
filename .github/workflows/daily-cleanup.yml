@@ -1,0 +1,25 @@
+name: Daily Retention Cleanup
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.MONGODB_URI != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: Run daily cleanup job
+        env:
+          NODE_ENV: production
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          DELETION_LEDGER_URI: ${{ secrets.DELETION_LEDGER_URI }}
+          DELETION_LEDGER_KEY: ${{ secrets.DELETION_LEDGER_KEY }}
+        run: npm run jobs:cleanup
